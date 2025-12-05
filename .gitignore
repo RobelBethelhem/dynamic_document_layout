@@ -43,3 +43,5 @@ logs/
 .AMHARIC_SUPPORT.md
 .DEMO_GUIDE.md
 .QUICKSTART.md
+
+*.md
