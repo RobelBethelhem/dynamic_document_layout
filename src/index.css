@@ -1,0 +1,402 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', 'Arial', sans-serif;
+  background: #f5f5f5;
+  color: #333;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.app-header p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.tab {
+  padding: 12px 24px;
+  background: white;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.tab:hover {
+  color: #667eea;
+}
+
+.tab.active {
+  color: #667eea;
+  border-bottom-color: #667eea;
+}
+
+.tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  color: #999;
+}
+
+.tab:disabled:hover {
+  color: #999;
+}
+
+.form-panel {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.form-panel h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #333;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #555;
+  font-size: 13px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-group small {
+  display: block;
+  margin-top: 5px;
+  color: #999;
+  font-size: 12px;
+}
+
+.error {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.document-preview {
+  background: white;
+  padding: 60px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-height: 800px;
+  font-family: 'Noto Sans Ethiopic', 'Nyala', 'Times New Roman', serif;
+  line-height: 1.8;
+  white-space: pre-wrap; /* Preserve spacing */
+}
+
+.document-preview h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #333;
+  padding-bottom: 15px;
+}
+
+.document-preview h2 {
+  font-size: 18px;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  text-decoration: underline;
+}
+
+.document-preview h3 {
+  font-size: 16px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.document-preview p {
+  margin-bottom: 15px;
+  text-align: justify;
+  font-size: 14px;
+}
+
+.document-preview ul {
+  margin-left: 30px;
+  margin-bottom: 15px;
+}
+
+.document-preview li {
+  margin-bottom: 8px;
+}
+
+.dynamic-field {
+  display: inline-block;
+  min-width: 100px;
+  padding: 2px 8px;
+  border-bottom: 2px dotted #999;
+  font-weight: 600;
+  color: #667eea;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.dynamic-field.filled {
+  border-bottom: 2px solid #333;
+  color: #000;
+  animation: fillField 0.5s ease;
+}
+
+.dynamic-field.empty {
+  color: #999;
+  font-style: italic;
+}
+
+@keyframes fillField {
+  0% {
+    background: rgba(102, 126, 234, 0.2);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.signature-section {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.signature-block {
+  text-align: center;
+}
+
+.signature-line {
+  border-top: 2px solid #333;
+  margin-bottom: 10px;
+  margin-top: 60px;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background: #667eea;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+}
+
+.btn-secondary {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background: #d0d0d0;
+}
+
+.field-mapper {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.field-mapper h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #667eea;
+}
+
+.field-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-item {
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-name {
+  font-weight: 600;
+  color: #555;
+}
+
+.field-value {
+  color: #999;
+  font-style: italic;
+}
+
+.field-value.has-value {
+  color: #667eea;
+  font-weight: 500;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.preview-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  padding: 8px 12px;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s;
+}
+
+.icon-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+/* Rich Text Editor Styles */
+.rich-text-editor {
+  margin-bottom: 40px;
+}
+
+.rich-text-editor .ql-container {
+  font-family: 'Noto Sans Ethiopic', 'Nyala', 'Arial', sans-serif;
+  font-size: 14px;
+  min-height: 500px;
+}
+
+.rich-text-editor .ql-editor {
+  min-height: 500px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.rich-text-editor .ql-toolbar {
+  background: #f9f9f9;
+  border-radius: 6px 6px 0 0;
+}
+
+.rich-text-editor .ql-container {
+  border-radius: 0 0 6px 6px;
+}
+
+@media print {
+  .form-panel,
+  .tabs,
+  .preview-header {
+    display: none;
+  }
+
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .document-preview {
+    box-shadow: none;
+    padding: 40px;
+  }
+}

@@ -1,0 +1,8 @@
+The issue is we have:
+{isEditing ? (
+  <>
+    {useRichText ? rich : plain}
+  </>
+) : preview}
+
+But the closing is incorrect. Let me rebuild this section properly.
